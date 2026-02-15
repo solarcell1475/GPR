@@ -1,0 +1,9 @@
+{
+  "automation": {
+    "heartbeat": {
+      "enabled": true,
+      "every": "30m",
+      "file": "HEARTBEAT.md"
+    }
+  }
+}

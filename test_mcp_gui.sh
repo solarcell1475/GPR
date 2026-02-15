@@ -1,0 +1,21 @@
+#!/bin/bash
+# Test MCP GUI automation capabilities
+
+echo "🧪 Testing MCP GUI Automation"
+echo "=============================="
+echo ""
+echo "Available MCP Puppeteer Tools:"
+echo "  ✅ Navigate to URLs"
+echo "  ✅ Click buttons"
+echo "  ✅ Fill forms"
+echo "  ✅ Take screenshots"
+echo "  ✅ Execute JavaScript"
+echo "  ✅ Connect to Chrome"
+echo ""
+echo "To test, ask the Cursor agent to:"
+echo "  1. Navigate to http://127.0.0.1:18789"
+echo "  2. Take a screenshot"
+echo "  3. Click a button (if visible)"
+echo ""
+echo "Or simply say: 'Use Puppeteer to automate [task]'"
+echo ""

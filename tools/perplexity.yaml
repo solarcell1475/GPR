@@ -1,0 +1,49 @@
+tools:
+  - name: perplexity_answer
+    description: >
+      Call Perplexity's chat completion API (e.g. sonar-pro) to answer a question.
+      Uses $PPLX_BASE_URL/chat/completions and returns the assistant message content.
+      This tool provides web-grounded, real-time information synthesis beyond local context.
+    input_schema:
+      type: object
+      properties:
+        question:
+          type: string
+          description: The user question or task to send to Perplexity.
+        system_prompt:
+          type: string
+          description: Optional system instructions for Perplexity.
+          default: "You are a helpful AI assistant that answers concisely."
+        model:
+          type: string
+          description: Perplexity model name (e.g. sonar-pro, sonar-reasoning-pro).
+          default: "sonar-pro"
+        temperature:
+          type: number
+          description: Sampling temperature between 0.0 and 1.0.
+          default: 0.2
+        max_tokens:
+          type: integer
+          description: Maximum completion tokens to generate.
+          default: 1024
+      required:
+        - question
+    action:
+      type: http
+      method: POST
+      url: "{{env.PPLX_BASE_URL}}/chat/completions"
+      headers:
+        Authorization: "Bearer {{env.PPLX_API_KEY}}"
+        Content-Type: "application/json"
+      body:
+        model: "{{model}}"
+        messages:
+          - role: system
+            content: "{{system_prompt}}"
+          - role: user
+            content: "{{question}}"
+        temperature: "{{temperature}}"
+        max_tokens: "{{max_tokens}}"
+      response:
+        type: json
+        extract: choices[0].message.content

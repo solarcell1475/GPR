@@ -1,0 +1,12 @@
+{
+  "jobs": [
+    {
+      "name": "nightly-self-evolve",
+      "schedule": "0 2 * * *",
+      "command": "/home/solarstatiion/Documents/moltbot/openclaw-setup/nightly_self_evolve.sh",
+      "enabled": true,
+      "description": "Runs OpenClaw self-evolution at 02:00 daily",
+      "logFile": "~/.openclaw/logs/nightly-evolve.log"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "skills": {
+    "enabled": [
+      "capability-evolver",
+      "project-manager",
+      "devlog-writer",
+      "test-writer"
+    ]
+  }
+}

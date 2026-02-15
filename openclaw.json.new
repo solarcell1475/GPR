@@ -1,0 +1,239 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.2.3-1",
+    "lastTouchedAt": "2026-02-06T03:52:07.540Z"
+  },
+  "wizard": {
+    "lastRunAt": "2026-02-05T09:41:27.656Z",
+    "lastRunVersion": "2026.2.3-1",
+    "lastRunCommand": "onboard",
+    "lastRunMode": "local"
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "ollama": {
+        "baseUrl": "http://127.0.0.1:11434/v1",
+        "apiKey": "ollama-local",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "gpt-oss:latest",
+            "name": "gpt-oss:latest",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 131072,
+            "maxTokens": 16384
+          },
+          {
+            "id": "llama3.1:8b",
+            "name": "llama3.1:8b",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 131072,
+            "maxTokens": 16384
+          },
+          {
+            "id": "llama3.2-vision:11b",
+            "name": "llama3.2-vision:11b",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 131072,
+            "maxTokens": 16384
+          },
+          {
+            "id": "qwen3-vl:30b",
+            "name": "qwen3-vl:30b",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 131072,
+            "maxTokens": 16384
+          }
+        ]
+      },
+      "perplexity": {
+        "baseUrl": "https://api.perplexity.ai",
+        "apiKey": "{{env.PPLX_API_KEY}}",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "sonar-pro",
+            "name": "sonar-pro",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0.0001,
+              "output": 0.0001,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 16384,
+            "maxTokens": 16384
+          },
+          {
+            "id": "sonar-reasoning-pro",
+            "name": "sonar-reasoning-pro",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0.0001,
+              "output": 0.0001,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 16384,
+            "maxTokens": 16384
+          },
+          {
+            "id": "sonar-online",
+            "name": "sonar-online",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0.0001,
+              "output": 0.0001,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 16384,
+            "maxTokens": 16384
+          },
+          {
+            "id": "sonar-vision",
+            "name": "sonar-vision",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0.0001,
+              "output": 0.0001,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 16384,
+            "maxTokens": 16384
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "presets": {
+      "local-only": {
+        "model": {
+          "primary": "ollama/gpt-oss:latest",
+          "fallbacks": []
+        }
+      },
+      "perplexity-only": {
+        "model": {
+          "primary": "perplexity/sonar-pro",
+          "fallbacks": []
+        }
+      },
+      "vision-agent": {
+        "model": {
+          "primary": "perplexity/sonar-vision",
+          "fallbacks": [
+            "ollama/llama3.2-vision:11b",
+            "ollama/qwen3-vl:30b"
+          ]
+        }
+      }
+    },
+    "defaults": {
+      "model": {
+        "primary": "ollama/gpt-oss:latest",
+        "fallbacks": [
+          "perplexity/sonar-pro"
+        ]
+      },
+      "workspace": "/home/solarstatiion/.openclaw/workspace",
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    }
+  },
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto"
+  },
+  "channels": {
+    "whatsapp": {
+      "dmPolicy": "pairing",
+      "selfChatMode": false,
+      "groupPolicy": "allowlist",
+      "mediaMaxMb": 50,
+      "debounceMs": 0
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "063d0a1d94efb5af3f5982b56932bb8e979b5ed2a107868e"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    }
+  },
+  "plugins": {
+    "entries": {
+      "whatsapp": {
+        "enabled": true
+      }
+    }
+  }
+}

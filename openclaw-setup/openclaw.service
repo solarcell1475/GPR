@@ -1,0 +1,22 @@
+[Unit]
+Description=OpenClaw Gateway (v2026.2.3-1)
+After=network.target
+
+[Service]
+Type=simple
+User=solarstatiion
+WorkingDirectory=%h/.openclaw/workspace
+ExecStart=/usr/bin/openclaw gateway start
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Environment variables (load from .env if exists)
+EnvironmentFile=%h/.openclaw/.env
+
+# Resource limits
+LimitNOFILE=65536
+
+[Install]
+WantedBy=default.target

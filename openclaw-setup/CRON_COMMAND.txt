@@ -1,0 +1,10 @@
+# Nightly Self-Evolution Cron Command
+# Add this line to your crontab: crontab -e
+
+0 2 * * * /home/solarstatiion/Documents/moltbot/openclaw-setup/nightly_self_evolve.sh >> ~/.openclaw/logs/nightly-evolve.log 2>&1
+
+# To add:
+# 1. Run: crontab -e
+# 2. Paste the line above
+# 3. Save and exit
+# 4. Verify: crontab -l | grep nightly
